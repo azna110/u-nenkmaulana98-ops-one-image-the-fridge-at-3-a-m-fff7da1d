@@ -22,7 +22,7 @@ const H = 800;
 // ---------------------------------------------------------------------------
 let seed = 0x3a4d21;
 function rnd(): number {
-  seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+  seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -53,6 +53,7 @@ function fillRect(x0: number, y0: number, x1: number, y1: number, c: C): void {
       setPx(x, y, c[0], c[1], c[2]);
 }
 function fillEllipse(cx: number, cy: number, rx: number, ry: number, c: C): void {
+  if (rx <= 0 || ry <= 0) return; // degenerate ellipse: nothing to draw
   for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
     for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
       const dx = (x - cx) / rx, dy = (y - cy) / ry;
